@@ -176,4 +176,154 @@ setInterval(fp, 15000);
 </html>
 
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>عروبة | منصة التداول الشاملة</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#0d0e12;color:#ffffff;padding-bottom:75px}
+header{background:#15171c;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #23262f;position:sticky;top:0;z-index:99}
+.logo{font-size:20px;font-weight:900;color:#f5c542;letter-spacing:0.5px;display:flex;align-items:center;gap:8px}
+.logo span{background:#f5c542;color:#0d0e12;padding:2px 8px;border-radius:6px;font-size:15px;font-weight:900}
+.live-dot{width:8px;height:8px;background:#00b578;border-radius:50%;display:inline-block;animation:pulse 1s infinite}
+@keyframes pulse{0%{opacity:1}50%{opacity:0.3}100%{opacity:1}}
+.bal{background:#1e2128;padding:6px 12px;border-radius:6px;font-size:12px;color:#a0a5b1;border:1px solid #2b2f3a}
+.bal b{color:#f5c542;font-size:13px}
+.bar,.panel,.hist,.w-card{background:#15171c;margin:10px;padding:14px;border-radius:10px;border:1px solid #23262f}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+select{background:#1e2128;color:#fff;border:1px solid #353945;padding:8px 10px;border-radius:6px;font-size:14px;font-weight:bold;outline:none;width:100%}
+.bar select{width:auto;max-width:58%}
+.p-info{text-align:left;direction:ltr}
+.prc{font-size:19px;font-weight:bold;color:#00b578;transition:color 0.2s}
+.chg{font-size:11px;margin-top:2px}
+.chart{background:#15171c;margin:10px;border-radius:10px;overflow:hidden;height:290px;border:1px solid #23262f}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;background:#1e2128;padding:4px;border-radius:8px}
+button{padding:11px;border:none;border-radius:6px;font-size:15px;font-weight:bold;cursor:pointer;transition:0.2s}
+.buy-tab{background:#00b578;color:#fff}
+.sell-tab{background:#f23645;color:#fff}
+.gold-btn{background:#f5c542;color:#0d0e12}
+.dark-btn{background:#1e2128;color:#fff;border:1px solid #353945}
+.inactive{background:transparent;color:#848e9c}
+.otype-bar{display:flex;gap:8px;margin-bottom:12px}
+.otype-btn{flex:1;padding:7px;font-size:12px;background:#1e2128;color:#848e9c;border:1px solid #2b2f3a;border-radius:6px}
+.otype-btn.active{border-color:#f5c542;color:#f5c542;background:rgba(245,197,66,0.08)}
+.pct-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.pct-btn{padding:6px;font-size:11px;background:#1e2128;color:#a0a5b1;border:1px solid #2b2f3a;border-radius:4px}
+.pct-btn:hover{border-color:#f5c542;color:#fff}
+.grp{margin-bottom:12px}
+label{font-size:12px;color:#848e9c;display:flex;justify-content:space-between;margin-bottom:6px}
+input{background:#1e2128;color:#fff;border:1px solid #353945;padding:11px;border-radius:6px;font-size:15px;outline:none;width:100%}
+input:focus{border-color:#f5c542}
+input[readonly]{opacity:0.75;cursor:not-allowed}
+input[type=range]{padding:0;accent-color:#f5c542;height:6px;cursor:pointer}
+.sub{width:100%;margin-top:6px;font-size:16px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #23262f;font-size:13px}
+.row:last-child{border-bottom:none}
+.badge{padding:3px 7px;border-radius:4px;font-size:11px;font-weight:bold}
+.cancel-btn{padding:5px 10px;font-size:11px;background:rgba(242,54,69,0.15);color:#f23645;border-radius:4px;width:auto}
+
+/* تنسيقات شريط التنقل والمحفظة والعقود */
+.page{display:none}
+.page.active{display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#15171c;border-top:1px solid #23262f;display:grid;grid-template-columns:repeat(4,1fr);z-index:100}
+.nav button{background:transparent;color:#848e9c;border-radius:0;padding:13px 2px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav button.active{color:#f5c542;border-top:2px solid #f5c542}
+.w-total{font-size:28px;font-weight:900;color:#fff;margin:8px 0}
+.w-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.coin-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #23262f}
+.coin-item:last-child{border-bottom:none}
+.coin-name{font-weight:bold;font-size:14px;display:flex;align-items:center;gap:8px}
+.coin-icon{width:32px;height:32px;border-radius:50%;background:#23262f;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#f5c542;font-weight:bold}
+.pos-card{background:#1e2128;border:1px solid #2b2f3a;border-radius:8px;padding:12px;margin-bottom:10px}
+.pos-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0;font-size:12px}
+.pos-lbl{color:#848e9c;font-size:10px;margin-bottom:2px}
+.addr-box{background:#0d0e12;padding:10px;border-radius:6px;border:1px dashed #353945;font-family:monospace;font-size:12px;color:#a0a5b1;word-break:break-all;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.copy-btn{padding:5px 10px;font-size:11px;background:#23262f;color:#f5c542;border-radius:4px;width:auto}
+.set-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #23262f}
+.set-row:last-child{border-bottom:none}
+.switch{position:relative;display:inline-block;width:44px;height:24px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#353945;transition:.3s;border-radius:24px}
+.slider:before{position:absolute;content:"";height:18px;width:18px;left:3px;bottom:3px;background:#fff;transition:.3s;border-radius:50%}
+input:checked + .slider{background:#f5c542}
+input:checked + .slider:before{transform:translateX(20px)}
+.cat-tabs{display:flex;gap:6px;margin:10px 10px 0;overflow-x:auto;padding-bottom:4px}
+.cat-btn{padding:6px 11px;font-size:12px;background:#15171c;color:#848e9c;border:1px solid #23262f;border-radius:20px;white-space:nowrap}
+.cat-btn.active{background:#f5c542;color:#0d0e12;border-color:#f5c542}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span id="logo-icon">ع</span>
+    <span id="logo-text" style="background:none;color:#f5c542;padding:0;font-size:20px">عروبة</span>
+    <i class="live-dot" title="تحديث كل ثانية"></i>
+  </div>
+  <div class="bal"><span data-i18n="availTop">المتاح:</span> <b id="u">10000.00</b> USDT</div>
+</header>
+
+<!-- ================= 1. صفحة التداول الفوري ================= -->
+<div id="page-trade" class="page active">
+  <div class="cat-tabs">
+    <button class="cat-btn active" onclick="filterAssets('all', this)" data-i18n="catAll">الكل</button>
+    <button class="cat-btn" onclick="filterAssets('crypto', this)" data-i18n="catCrypto">عملات رقمية</button>
+    <button class="cat-btn" onclick="filterAssets('meme', this)" data-i18n="catMeme">عملات الميم</button>
+    <button class="cat-btn" onclick="filterAssets('metals', this)" data-i18n="catMetals">ذهب وفضة</button>
+    <button class="cat-btn" onclick="filterAssets('stocks', this)" data-i18n="catStocks">أسهم</button>
+    <button class="cat-btn" onclick="filterAssets('commodities', this)" data-i18n="catComm">نفط وغاز</button>
+  </div>
+
+  <div class="bar">
+    <select id="c" onchange="chg()">
+      <optgroup label="العملات الرقمية (Crypto)" data-cat="crypto">
+        <option value="BTC" data-t="CRYPTO:BTCUSD">BTC / USDT (بيتكوين)</option>
+        <option value="ETH" data-t="CRYPTO:ETHUSD">ETH / USDT (إيثيريوم)</option>
+        <option value="SOL" data-t="CRYPTO:SOLUSD">SOL / USDT (سولانا)</option>
+        <option value="XRP" data-t="CRYPTO:XRPUSD">XRP / USDT (ريبل)</option>
+        <option value="GALA" data-t="CRYPTO:GALAUSD">GALA / USDT (غالا)</option>
+      </optgroup>
+      <optgroup label="عملات الميم (Meme Coins)" data-cat="meme">
+        <option value="DOGE" data-t="CRYPTO:DOGEUSD">DOGE / USDT (دوجكوين)</option>
+        <option value="SHIB" data-t="CRYPTO:SHIBUSD">SHIB / USDT (شيبا إينو)</option>
+        <option value="PEPE" data-t="CRYPTO:PEPEUSD">PEPE / USDT (بيبي)</option>
+      </optgroup>
+      <optgroup label="المعادن الثمينة (Metals)" data-cat="metals">
+        <option value="XAU" data-t="OANDA:XAUUSD">GOLD / USD (الذهب)</option>
+        <option value="XAG" data-t="OANDA:XAGUSD">SILVER / USD (الفضة)</option>
+      </optgroup>
+      <optgroup label="الأسهم الأمريكية (Stocks)" data-cat="stocks">
+        <option value="NVDA" data-t="NASDAQ:NVDA">NVDA / USD (إنفيديا)</option>
+        <option value="AAPL" data-t="NASDAQ:AAPL">AAPL / USD (أبل)</option>
+        <option value="TSLA" data-t="NASDAQ:TSLA">TSLA / USD (تسلا)</option>
+      </optgroup>
+      <optgroup label="الطاقة والسلع (Energy)" data-cat="commodities">
+        <option value="OIL" data-t="TVC:USOIL">WTI OIL (النفط الخام)</option>
+        <option value="NGAS" data-t="TVC:NATGAS">NATGAS (الغاز الطبيعي)</option>
+      </optgroup>
+    </select>
+    <div class="p-info">
+      <div class="prc" id="p">...</div>
+      <div class="chg" id="g">--</div>
+    </div>
+  </div>
+
+  <div class="chart" id="tv"></div>
+
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <span id="h" style="font-size:13px;color:#a0a5b1">الرصيد المتاح: 0.0000 BTC</span>
+      <span style="font-size:11px;color:#00b578;font-weight:bold" data-i18n="spotLabel">Spot • فوري (1s)</span>
+    </div>
+
+    <div class="tabs">
+      <button class="buy-tab" id="mb" onclick="md('buy')" data-i18n="buyTab">شراء (Buy)</button>
+      <button class="inactive" id="ms" onclick="md('sell')" data-i18n="sellTab">بيع (Sell)</button>
+    </div>
+
+    <div class="otype-bar">
+      <button class="otype-btn active" id="ot-market" onclick="setOrderType('market')" data-i18n="marketOrder">أمر السوق (Market)</button>
 
