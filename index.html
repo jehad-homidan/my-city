@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عُروبة إكس | OrubaX</title>
+<style>
+body{background:#0b0e11;color:#eaecef;font-family:sans-serif;margin:0}
+header,.bar,.box{background:#161a1e;border:1px solid #2b3139;padding:12px}
+header,.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.gold{color:#f0b90b;font-weight:bold;font-size:20px}
+.grid{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px;padding:8px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.row{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #2b3139;cursor:pointer}
+.up{color:#0ecb81}.down{color:#f6465d}
+input,button{width:100%;padding:10px;margin-top:8px;border-radius:4px;border:none;box-sizing:border-box}
+input{background:#2b3139;color:#fff}
+.buy{background:#0ecb81;color:#000;font-weight:bold;cursor:pointer}
+.sell{background:#f6465d;color:#fff;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="gold">🦅 عُروبة إكس OrubaX</div><div>الرصيد: <b id="bal" class="gold">10000</b> USDT</div></header>
+<div class="bar"><b id="pair">BTC/USDT</b><b id="prc" class="up">--</b><span id="chg">--</span></div>
+<div class="grid">
+<div class="box" id="list">جاري التحميل...</div>
+<div class="box" id="tv" style="height:400px"></div>
+<div class="box">
+<div style="display:flex;gap:5px"><button class="buy" onclick="side='buy';upd()">شراء</button><button class="sell" onclick="side='sell';upd()">بيع</button></div>
+<input id="p" type="number" placeholder="السعر"><input id="a" type="number" placeholder="الكمية" oninput="tot.value=(p.value*a.value).toFixed(2)">
+<input id="tot" readonly placeholder="الإجمالي USDT"><button id="btn" class="buy" onclick="trade()">شراء BTC</button>
+<div id="log" style="margin-top:10px;font-size:12px"></div>
+</div>
+</div>
+<script src="https://tradingview.com"></script>
+<script>
+let bal=10000,coin='BTC',side='buy',coins=['BTC','ETH','SOL','GALA','XRP'];
+function chart(s){tv.innerHTML='';new TradingView.widget({autosize:true,symbol:"BINANCE:"+s+"USDT",interval:"15",theme:"dark",locale:"ar",container_id:"tv"})}
+async function load(){
+let r=await fetch('https://binance.com'),d=await r.json();list.innerHTML='';
+coins.forEach(c=>{let t=d.find(x=>x.symbol==c+'USDT');if(!t)return;let pr=parseFloat(t.lastPrice),ch=parseFloat(t.priceChangePercent).toFixed(2);
+if(c==coin){prc.innerText=pr;chg.innerText=ch+'%';prc.className=ch>=0?'up':'down';if(!p.value)p.value=pr}
+list.innerHTML+=`<div class="row" onclick="coin='${c}';pair.innerText='${c}/USDT';p.value=${pr};upd();chart('${c}')"><b>${c}</b><span>${pr}</span><span class="${ch>=0?'up':'down'}">${ch}%</span></div>`})
+}
+function upd(){btn.innerText=(side=='buy'?'شراء ':'بيع ')+coin;btn.className=side}
+function trade(){let t=parseFloat(tot.value);if(!t)return;if(side=='buy'&&t>bal)return alert('لا يوجد رصيد');bal+=side=='buy'?-t:t;document.getElementById('bal').innerText=bal.toFixed(2);log.innerHTML=`<div>${side=='buy'?'شراء':'بيع'} ${a.value} ${coin} (${t} USDT)</div>`+log.innerHTML}
+chart('BTC');load();setInterval(load,4000);
+</script>
+</body>
+</html>
